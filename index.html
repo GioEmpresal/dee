@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GIOSTREAM v3.0.1 - Mobile Focus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap');
+
+        :root {
+            --netflix-red: #e50914;
+            --bg-dark: #000000;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding-bottom: 90px; /* Espacio para la barra de Uiverse */
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* --- NAVEGACIÓN UIVERSE ADAPTADA --- */
+        .button-container {
+            display: flex;
+            background-color: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(15px);
+            width: 100%;
+            height: 75px;
+            align-items: center;
+            justify-content: space-around;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            z-index: 1000;
+            padding-bottom: env(safe-area-inset-bottom); /* Para iPhones nuevos */
+        }
+
+        .button {
+            outline: 0 !important;
+            border: 0 !important;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background-color: transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .button:active {
+            transform: scale(0.9);
+            color: var(--netflix-red);
+        }
+
+        .button.active {
+            color: var(--netflix-red);
+        }
+
+        .icon {
+            font-size: 26px;
+        }
+
+        /* --- DISEÑO DE PELÍCULAS --- */
+        .movie-card {
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden;
+            aspect-ratio: 2/3;
+            background: #111;
+            transition: transform 0.2s ease;
+        }
+
+        .movie-card:active {
+            transform: scale(0.96);
+        }
+
+        .badge-popular {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--netflix-red);
+            color: white;
+            font-size: 9px;
+            font-weight: 900;
+            padding: 2px 6px;
+            border-radius: 2px;
+            text-transform: uppercase;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        /* Scroll horizontal suave */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .horizontal-row {
+            display: flex;
+            overflow-x: auto;
+            gap: 12px;
+            padding: 0 20px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .horizontal-row div {
+            scroll-snap-align: start;
+            flex: 0 0 140px;
+        }
+
+        /* Efecto degradado para que las pelis se vean mejor */
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+        }
+    </style>
+</head>
+<body>
+
+    <header class="p-4 flex justify-between items-center bg-gradient-to-b from-black/80 to-transparent sticky top-0 z-50">
+        <h1 class="text-2xl font-black text-red-600 tracking-tighter italic">GIOSTREAM</h1>
+        <div class="flex gap-4">
+            <span class="text-xs font-bold border border-red-600 text-red-600 px-2 py-1 rounded">v3.0.1</span>
+        </div>
+    </header>
+
+    <section class="px-4 mb-8">
+        <div class="relative w-full h-[200px] rounded-xl overflow-hidden shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=1000" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+                <p class="text-[10px] font-bold uppercase text-red-500 mb-1">Nuevo Lanzamiento</p>
+                <h2 class="text-2xl font-black italic">The Shadow's Edge</h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="px-4 mb-8">
+        <h3 class="text-white text-lg font-black mb-4 flex items-center gap-2 uppercase tracking-tighter">
+            <span class="w-1 h-5 bg-red-600"></span> Popular en Maldonado
+        </h3>
+        <div class="grid grid-cols-2 gap-3">
+            <div class="movie-card">
+                <div class="badge-popular">Popular</div>
+                <img src="https://via.placeholder.com/300x450/111/fff?text=Peli+1" class="w-full h-full object-cover">
+                <div class="card-overlay"></div>
+            </div>
+            <div class="movie-card">
+                <img src="https://via.placeholder.com/300x450/111/fff?text=Peli+2" class="w-full h-full object-cover">
+                <div class="card-overlay"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-8">
+        <h3 class="px-4 text-white text-lg font-black mb-4 flex items-center gap-2 uppercase tracking-tighter italic text-gray-400">
+            Original English Content
+        </h3>
+        <div class="horizontal-row no-scrollbar">
+            <div class="movie-card">
+                <img src="https://via.placeholder.com/300x450/222/fff?text=E1" class="w-full h-full object-cover">
+            </div>
+            <div class="movie-card">
+                <img src="https://via.placeholder.com/300x450/222/fff?text=E2" class="w-full h-full object-cover">
+            </div>
+            <div class="movie-card">
+                <img src="https://via.placeholder.com/300x450/222/fff?text=E3" class="w-full h-full object-cover">
+            </div>
+            <div class="movie-card">
+                <img src="https://via.placeholder.com/300x450/222/fff?text=E4" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <div class="button-container">
+        <button class="button active" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <svg class="icon" stroke="currentColor" fill="currentColor" viewBox="0 0 1024 1024" height="1em" width="1em">
+                <path d="M946.5 505L560.1 118.8l-25.9-25.9a31.5 31.5 0 0 0-44.4 0L77.5 505a63.9 63.9 0 0 0-18.8 46c.4 35.2 29.7 63.3 64.9 63.3h42.5V940h691.8V614.3h43.4c17.1 0 33.2-6.7 45.3-18.8a63.6 63.6 0 0 0 18.7-45.3c0-17-6.7-33.1-18.8-45.2zM568 868H456V664h112v204zm217.9-325.7V868H632V640c0-22.1-17.9-40-40-40H432c-22.1 0-40 17.9-40 40v228H238.1V542.3h-96l370-369.7 23.1 23.1L882 542.3h-96.1z"></path>
+            </svg>
+        </button>
+
+        <button class="button">
+            <svg class="icon" stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+        </button>
+
+        <button class="button">
+            <svg class="icon" stroke="currentColor" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.5a5.5 5.5 0 0 1 3.096 10.047 9.005 9.005 0 0 1 5.9 8.181.75.75 0 1 1-1.499.044 7.5 7.5 0 0 0-14.993 0 .75.75 0 0 1-1.5-.045 9.005 9.005 0 0 1 5.9-8.18A5.5 5.5 0 0 1 12 2.5ZM8 8a4 4 0 1 0 8 0 4 4 0 0 0-8 0Z"></path>
+            </svg>
+        </button>
+
+        <button class="button">
+            <svg class="icon" stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+        </button>
+    </div>
+
+</body>
+</html>
